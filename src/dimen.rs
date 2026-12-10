@@ -52,6 +52,26 @@ impl<T> Vector2<T>
     {
         Vector2 { x, y }
     }
+
+    /// applies a function to both components of the vector
+    #[inline]
+    #[must_use]
+    pub fn map(self, f: fn(T) -> T) -> Self
+    {
+        Vector2 { x: f(self.x), y: f(self.y) }
+    }
+}
+
+impl<T: Copy> Vector2<T>
+{
+    /// Instantiates a new `Vector2` for which both the horizontal and
+    /// vertical components are `n`
+    #[inline]
+    #[must_use]
+    pub const fn new_single(n: T) -> Self
+    {
+        Vector2 { x: n, y: n }
+    }
 }
 
 impl<T: PrimitiveZero> Vector2<T>
